@@ -1,0 +1,48 @@
+{% extends 'main.html' %}
+{% block content %}
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Navbar</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'main' %}">Main</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'car_create' %}">Add car</a>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+
+<div style="display: flex; flex-wrap: wrap">
+        {% for car in cars %}
+        <div class="card" style="width: 25.5rem; margin-left: 78px; margin-top: 30px">
+            <img src="{{ car.image.url }}" class="card-img-top" width="255px" height="220px" alt="image">
+            <h5 class="card-title" style="margin-left: 15px; margin-top: 20px">Model: {{ car.brand }} {{ car.model }}</h5>
+            <div style="display: flex; flex-wrap: wrap; margin-left: 15px">
+                <p class="card-text" style="margin-right: 123px">Year: {{ car.year }}</p>
+                <p class="card-text">Color: {{ car.color }}</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; margin-left: 15px">
+                <p class="card-text" style="margin-right: 80px">Price: {{ car.price }}$</p>
+                <p class="card-text">Mileage: {{ car.mileage }}</p>
+            </div>
+            <a href="{% url 'cars_detail' car.id %}" class="btn btn-primary">More info</a>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}
+
+

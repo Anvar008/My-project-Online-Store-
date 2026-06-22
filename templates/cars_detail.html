@@ -1,0 +1,20 @@
+{% extends 'main.html' %}
+{% block content %}
+<div style="display: flex; flex-wrap: wrap">
+        <div style="width: 70rem; height: 35rem; margin-left: 220px; margin-top: 50px; border: lightgray solid; display: flex; border-radius: 40px">
+            <img src="{{ cars.image.url }}" width="500px" height="300px" style="margin: 100px 50px" alt="image">
+            <div style="margin-left: 50px">
+                <h2 style="margin-top: 150px">Model: {{ cars.brand }} {{ cars.model }}</h2>
+                <p class="card-text" style="margin-right: 123px">Year: {{ cars.year }}</p>
+                <p class="card-text">Color: {{ cars.color }}</p>
+                <p class="card-text" style="margin-right: 80px">Price: {{ cars.price }}$</p>
+                <p class="card-text">Mileage: {{ cars.mileage }}</p>
+                <a href="#" class="btn btn-primary" style="width: 240px; background-color: green; border: none">ORDER</a>
+                <div style="display: flex; margin-top: 10px">
+                    <a href="{% url 'car_update' cars.id %}" class="btn btn-primary" style="width: 115px; margin-right: 10px">Update</a>
+                    <a href="{% url 'car_delete' cars.id %}" class="btn btn-primary" style="width: 115px; background-color: red; border: none">Delete</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
